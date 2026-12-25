@@ -1,0 +1,117 @@
+.global-call-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #101522;
+  color: #fff;
+  box-sizing: border-box;
+}
+
+.global-call-overlay.active {
+  overflow-y: auto;
+  align-items: stretch;
+  background: #101522;
+}
+
+.global-call-content {
+  width: min(100%, 430px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.global-call-avatar {
+  width: 124px;
+  height: 124px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #303b50;
+  color: #fff;
+}
+
+.global-call-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.global-call-content h2 {
+  margin: 0;
+  font-size: 27px;
+}
+
+.global-call-type {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #cbd5e1;
+}
+
+.global-call-status {
+  color: #cbd5e1;
+  font-size: 17px;
+}
+
+.global-call-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 55px;
+  margin-top: 65px;
+}
+
+.global-call-button {
+  width: 76px;
+  height: 76px;
+  border: 0;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.global-call-button span {
+  position: absolute;
+  transform: translateY(57px);
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.global-call-button.accept {
+  background: #16a34a;
+}
+
+.global-call-button.reject {
+  background: #dc2626;
+}
+
+.global-call-button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+@media (max-width: 560px) {
+  .global-call-overlay {
+    padding: 18px;
+  }
+
+  .global-call-content {
+    gap: 17px;
+  }
+
+  .global-call-actions {
+    margin-top: 55px;
+  }
+}

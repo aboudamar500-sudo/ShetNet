@@ -28,6 +28,7 @@ import '../../styles/home.css'
 import ProfileScreen from '../profile/ProfileScreen'
 import PeopleScreen from '../people/PeopleScreen'
 import CallsScreen from '../calls/CallsScreen'
+import GlobalCallOverlay from '../calls/GlobalCallOverlay'
 
 const supabase = getSupabase()
 
@@ -252,6 +253,8 @@ export default function HomeScreen({ onSignOut, userId }: Props) {
             </button>
           </div>
         </header>
+
+        <GlobalCallOverlay userId={userId} />
 
         <div className="home-content">
           {active === 'profile' ? (

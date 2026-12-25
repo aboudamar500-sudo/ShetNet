@@ -1,11 +1,10 @@
 import { useCallback, useEffect, useState } from 'react'
 import {
   Phone, Video, PhoneIncoming, PhoneOutgoing,
-  PhoneMissed, PhoneOff, RefreshCw, UserRound,
+  PhoneMissed, RefreshCw, UserRound,
   Check, X, Clock,
 } from 'lucide-react'
 import { getSupabase } from '../../lib/supabase'
-import CallSession from './CallSession'
 import type { Profile } from '../people/PeopleScreen'
 import './calls.css'
 
@@ -350,31 +349,7 @@ export default function CallsScreen({ userId }: Props) {
     }
   }
 
-  const endCall = async (callId: string) => {
-    setBusyId(callId)
-    setError('')
-    setNotice('')
 
-    try {
-      const { error: rpcError } = await supabase.rpc(
-        'end_call',
-        { p_call_id: callId }
-      )
-
-      if (rpcError) throw rpcError
-
-      setNotice('تم إنهاء المكالمة.')
-      await loadData()
-    } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : 'تعذر إنهاء المكالمة.'
-      )
-    } finally {
-      setBusyId('')
-    }
-  }
 
   const getCallStatus = (item: HistoryItem) => {
     if (item.call.status === 'active') return 'مكالمة نشطة'
@@ -393,13 +368,7 @@ export default function CallsScreen({ userId }: Props) {
       dateStyle: 'medium',
       timeStyle: 'short',
     })
-
-
-  const activeCalls = history.filter(
-    item => item.call.status === 'active'
-  )
-
-  return (
+return (
     <div className="calls-screen" dir="rtl">
       <header className="calls-header">
         <div>
@@ -465,38 +434,6 @@ export default function CallsScreen({ userId }: Props) {
                   <X size={17} /> رفض
                 </button>
               </div>
-            </article>
-          ))}
-        </section>
-      )}
-
-      {activeCalls.length > 0 && (
-        <section className="calls-section">
-          <h2><Phone size={19} /> المكالمات النشطة</h2>
-
-          {activeCalls.map(item => (
-            <article className="call-card active call-active-session" key={item.call.id}>
-              {item.profile ? (
-                <CallSession
-                  callId={item.call.id}
-                  userId={userId}
-                  remoteUserId={item.profile.id}
-                  callType={item.call.call_type}
-                  isCaller={item.outgoing}
-                  onEnd={() => endCall(item.call.id)}
-                />
-              ) : (
-                <div className="call-person">
-                  <strong>تعذر تحديد الطرف الآخر لهذه المكالمة.</strong>
-                  <button
-                    className="call-action decline"
-                    onClick={() => endCall(item.call.id)}
-                    disabled={busyId === item.call.id}
-                  >
-                    <PhoneOff size={17} /> إنهاء
-                  </button>
-                </div>
-              )}
             </article>
           ))}
         </section>
