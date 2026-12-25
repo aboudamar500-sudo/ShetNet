@@ -12,7 +12,6 @@ import {
   Compass,
   Settings,
   Search,
-  Bell,
   Moon,
   Sun,
   Menu,
@@ -24,9 +23,11 @@ import {
   ChevronLeft,
   LogOut,
 } from 'lucide-react'
+import NotificationsPanel from '../notifications/NotificationsPanel'
 import '../../styles/home.css'
 import ProfileScreen from '../profile/ProfileScreen'
 import PeopleScreen from '../people/PeopleScreen'
+import CallsScreen from '../calls/CallsScreen'
 
 const supabase = getSupabase()
 
@@ -245,10 +246,7 @@ export default function HomeScreen({ onSignOut, userId }: Props) {
               <input placeholder="Search Shet Net..." />
               <kbd>/</kbd>
             </label>
-            <button className="icon-button notification-button" aria-label="Notifications">
-              <Bell size={20} />
-              <i />
-            </button>
+            <NotificationsPanel userId={userId} />
             <button className="profile-button" aria-label="Profile" onClick={() => setActive("profile")}>
               S
             </button>
@@ -289,6 +287,8 @@ export default function HomeScreen({ onSignOut, userId }: Props) {
                 </div>
               )}
             </>
+          ) : active === 'calls' ? (
+            <CallsScreen userId={userId} />
           ) : active === 'home' ? (
             <>
               <section className="welcome-banner">

@@ -226,3 +226,106 @@
     padding: 13px;
   }
 }
+
+/* Friendship system */
+
+.people-section {
+  margin-top: 25px;
+}
+
+.people-section-empty {
+  padding: 17px;
+  border: 1px dashed var(--home-border);
+  border-radius: 13px;
+  color: var(--home-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.people-card {
+  min-width: 0;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.people-profile-button {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 13px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.people-card-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-left: auto;
+}
+
+.people-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 7px 10px;
+  border: 1px solid var(--home-border);
+  border-radius: 9px;
+  background: var(--home-card);
+  color: var(--home-text);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity .2s, border-color .2s;
+}
+
+.people-action.primary {
+  border-color: var(--home-primary);
+  background: var(--home-primary);
+  color: white;
+}
+
+.people-action.danger {
+  border-color: #ef444455;
+  color: #ef4444;
+}
+
+.people-action:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+.people-status {
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: var(--home-primary-light);
+  color: var(--home-primary);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.dark-theme .people-status {
+  background: #7356d82b;
+}
+
+@media (max-width: 430px) {
+  .people-card {
+    align-items: flex-start;
+  }
+
+  .people-card-actions {
+    width: 100%;
+    margin-left: 62px;
+  }
+}

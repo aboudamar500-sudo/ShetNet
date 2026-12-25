@@ -1,0 +1,341 @@
+.calls-screen {
+  direction: rtl;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+  color: var(--home-text);
+  box-sizing: border-box;
+}
+
+.calls-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.calls-header h1 {
+  margin: 0 0 7px;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.calls-header p {
+  margin: 0;
+  color: var(--home-muted);
+  font-size: 14px;
+}
+
+.calls-refresh {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--home-border);
+  border-radius: 13px;
+  background: var(--home-card);
+  color: var(--home-primary);
+  cursor: pointer;
+}
+
+.calls-refresh:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+.calls-section {
+  margin-bottom: 30px;
+}
+
+.calls-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 14px;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.calls-section h2 svg {
+  color: var(--home-primary);
+}
+
+.calls-friends,
+.calls-history {
+  display: grid;
+  gap: 11px;
+}
+
+.call-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid var(--home-border);
+  border-radius: 16px;
+  background: var(--home-card);
+  box-sizing: border-box;
+}
+
+.call-card.incoming {
+  border-color: var(--home-primary);
+  background: var(--home-primary-light);
+}
+
+.call-card.active {
+  border-color: #24a56a;
+}
+
+.call-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.call-person img,
+.call-avatar {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  border-radius: 50%;
+}
+
+.call-person img {
+  object-fit: cover;
+}
+
+.call-avatar {
+  display: grid;
+  place-items: center;
+  background: var(--home-primary-light);
+  color: var(--home-primary);
+}
+
+.call-person > div:last-child {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.call-person strong {
+  overflow: hidden;
+  color: var(--home-text);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.call-person span,
+.call-person small {
+  color: var(--home-muted);
+  font-size: 12px;
+}
+
+.call-person small {
+  direction: ltr;
+  text-align: right;
+}
+
+.call-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.call-action {
+  min-height: 37px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity .2s, transform .2s;
+}
+
+.call-action:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.call-action:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+.call-action.audio,
+.call-action.video {
+  background: var(--home-primary-light);
+  color: var(--home-primary);
+}
+
+.call-action.accept {
+  background: #168b58;
+  color: #fff;
+}
+
+.call-action.decline {
+  background: #d94758;
+  color: #fff;
+}
+
+.call-type {
+  color: var(--home-muted);
+  font-size: 12px;
+}
+
+.calls-empty {
+  padding: 24px 16px;
+  border: 1px dashed var(--home-border);
+  border-radius: 15px;
+  color: var(--home-muted);
+  text-align: center;
+  font-size: 13px;
+}
+
+.calls-alert {
+  margin-bottom: 16px;
+  padding: 12px 15px;
+  border-radius: 12px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.calls-alert.error {
+  background: #fff0f0;
+  color: #bd3545;
+}
+
+.calls-alert.success {
+  background: #eaf8f0;
+  color: #16804e;
+}
+
+.dark-theme .calls-alert.error {
+  background: #492b35;
+  color: #ffb7c0;
+}
+
+.dark-theme .calls-alert.success {
+  background: #203d32;
+  color: #a4e8c0;
+}
+
+.dark-theme .call-card.active {
+  border-color: #287b57;
+}
+
+@media (max-width: 600px) {
+  .calls-screen {
+    padding: 17px 13px;
+  }
+
+  .calls-header h1 {
+    font-size: 23px;
+  }
+
+  .call-card {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .call-person {
+    gap: 9px;
+  }
+
+  .call-person img,
+  .call-avatar {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+  }
+
+  .call-actions {
+    gap: 5px;
+  }
+
+  .call-action {
+    min-height: 35px;
+    padding: 7px 9px;
+    font-size: 11px;
+  }
+
+  .call-action span {
+    display: none;
+  }
+}
+
+
+/* WebRTC call session */
+.call-card.call-active-session {
+  display: block;
+  padding: 0;
+  overflow: hidden;
+}
+.call-session {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+  padding: 16px;
+  box-sizing: border-box;
+}
+.call-session-status {
+  display: grid;
+  gap: 6px;
+  color: var(--home-text);
+}
+.call-session-status span {
+  color: var(--home-muted);
+  font-size: 14px;
+}
+.call-session-videos {
+  position: relative;
+  min-height: 220px;
+  overflow: hidden;
+  border-radius: 15px;
+  background: #111;
+}
+.call-remote-video {
+  display: block;
+  width: 100%;
+  min-height: 220px;
+  max-height: 520px;
+  object-fit: contain;
+  background: #111;
+}
+.call-local-video {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  width: clamp(88px, 25%, 150px);
+  max-height: 180px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: 2px solid #fff;
+  border-radius: 12px;
+  background: #222;
+}
+.call-session-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+@media (max-width: 560px) {
+  .call-session { padding: 12px; }
+  .call-session-videos,
+  .call-remote-video { min-height: 190px; }
+  .call-session-controls .call-action { flex: 1 1 105px; }
+}
